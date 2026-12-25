@@ -1,4 +1,4 @@
-import { filterStations, sortStations, stations } from "./data.js";
+import { activeFilterLabels, filterStations, sortStations, stations } from "./data.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -49,11 +49,11 @@ function render() {
   renderActiveFilters(filters);
 }
 
+const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
 function renderActiveFilters(filters) {
-  const names = [...filters.models];
-  const map = { invoice: "可开发票", specialInvoice: "支持专票", corporate: "对公转账", contract: "可签合同", available: "当前可用", claimed: "已认领" };
-  Object.entries(map).forEach(([key, label]) => filters[key] && names.push(label));
-  dom.active.innerHTML = names.length ? names.map((name) => `<span>${name}</span>`).join("") : "<em>全部站点</em>";
+  const names = activeFilterLabels(filters);
+  dom.active.innerHTML = names.length ? names.map((name) => `<span>${escapeHtml(name)}</span>`).join("") : "<em>全部站点</em>";
 }
 
 function updateCompare() {
