@@ -64,6 +64,16 @@ export function filterStations(items, filters) {
   });
 }
 
+export function activeFilterLabels(filters) {
+  const labels = [];
+  const query = (filters.query || "").trim();
+  if (query) labels.push(`搜索：${query}`);
+  labels.push(...filters.models);
+  const map = { invoice: "可开发票", specialInvoice: "支持专票", corporate: "对公转账", contract: "可签合同", available: "当前可用", claimed: "已认领" };
+  Object.entries(map).forEach(([key, label]) => filters[key] && labels.push(label));
+  return labels;
+}
+
 export function sortStations(items, sort) {
   const copy = [...items];
   const sorters = {
