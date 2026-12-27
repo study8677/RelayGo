@@ -6,9 +6,13 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "check": "node --check src/app.js && node --check src/data.js && node --check server.js"
+    "check": "for file in server.js src/*.js tests/*.js; do node --check \"$file\" || exit 1; done",
+    "test:coverage": "node --test --experimental-test-coverage"
   },
   "devDependencies": {
     "playwright": "^1.55.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
